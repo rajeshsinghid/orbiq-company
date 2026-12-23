@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Orbiq — Free 1-Page Technical GEO Audit</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-dark-elev: #111827;
+      --bg-dark-card: #162033;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --border-dark: #263349;
+      --border-light: #e2e8f0;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --text-light: #f1f5f9;
+      --text-light-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-emerald: #10b981;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .draft-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 2px solid var(--warn-border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .draft-banner span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-wrap {
+      background: radial-gradient(circle at 80% 20%, #172a4a 0%, var(--bg-dark) 58%);
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    header.nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-light-muted);
+      border: 1px solid var(--border-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-light-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--text-light); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      padding: 56px 0 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 54ch;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-locked {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: not-allowed;
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover { border-color: #64748b; }
+
+    .trust-strip {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-light-muted);
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .sample-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sample-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-light);
+    }
+
+    .sample-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-light-muted);
+      margin-top: 3px;
+    }
+
+    .badge-template {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .score-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-dark-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .score-label {
+      font-size: 0.78rem;
+      color: var(--text-light-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .score-scale {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(11, 17, 32, 0.6);
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+
+    .check-item strong { display: block; color: var(--text-light); font-weight: 600; }
+    .check-item small { color: var(--text-light-muted); font-family: var(--font-mono); font-size: 0.72rem; }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-blue { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.35); }
+    .pill-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-slate { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .sample-foot {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      color: var(--text-light-muted);
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 10px;
+    }
+
+    section.band {
+      padding: 60px 0;
+    }
+
+    section.band.alt {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      margin: 0 0 30px;
+      color: var(--text-muted);
+      max-width: 68ch;
+      font-size: 0.98rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .metric-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .metric-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .source-note {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--bg-dark);
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pilot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .pilot-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pilot-card.highlight {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-color: var(--border-dark);
+    }
+
+    .price-big {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 8px 0 4px;
+    }
+
+    .price-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pilot-card.highlight .price-meta { color: var(--text-light-muted); }
+
+    .pilot-list {
+      margin: 0 0 20px;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .pilot-card.highlight .pilot-list { color: #cbd5e1; }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    details.faq-item {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    details.faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    details.faq-item[open] summary::after { content: "−"; }
+
+    details.faq-item p {
+      margin: 12px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .cta-panel {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid var(--border-dark);
+    }
+
+    .cta-panel h2 { margin-bottom: 10px; }
+
+    .cta-panel p {
+      color: #cbd5e1;
+      max-width: 56ch;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      background: var(--bg-dark-elev);
+      color: var(--text-light-muted);
+      border-top: 1px solid var(--border-dark);
+      padding: 36px 0 44px;
+      font-size: 0.82rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: #cbd5e1;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .metrics-grid, .steps-grid, .pilot-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 40px 0 48px; }
+      section.band { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="container">
+      <header class="nav">
+        <div class="brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/>
+          </svg>
+          <span>Orbiq</span>
+          <span class="brand-tag">PLACEHOLDER NAME</span>
+        </div>
+        <nav class="nav-links" aria-label="Preview navigation">
+          <a href="#evidence">Evidence</a>
+          <a href="#audit">1-Page Audit</a>
+          <a href="#pilot">Founding Pilot</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <div>
+          <span class="eyebrow">PRE-LAUNCH RESEARCH · PUBLIC URLS ONLY</span>
+          <h1>Find Out Why AI Search Skips Your Brand.</h1>
+          <p class="hero-sub">
+            A free, human-reviewed <strong>1-Page Technical GEO Audit</strong> for B2B SaaS teams and agencies — inspecting AI crawler rules, <code>llms.txt</code>, JSON-LD schema, and core HTML signals without logins or credit cards.
+          </p>
+          <div class="cta-row">
+            <a class="btn-ghost" style="background:#1f6feb;color:#fff;border-color:#1f6feb;justify-content:center;" href="mailto:orbiqcompany@gmail.com?subject=Free%201-Page%20GEO%20Audit%20request">Request free audit by email</a>
+            <a class="btn-ghost" href="#audit">Inspect Sample Checklist</a>
+          </div>
+          <div class="trust-strip">
+            <span>✓ $0 today — no card required</span>
+            <span>✓ Public URLs only</span>
+            <span>✓ No ranking guarantees</span>
+          </div>
+        </div>
+
+        <aside class="sample-card" aria-label="Illustrative technical audit checklist template">
+          <div class="sample-head">
+            <div>
+              <p class="sample-title">Sample Technical GEO Checklist</p>
+              <div class="sample-sub">domain: example-saas.invalid</div>
+            </div>
+            <span class="badge-template">FORMAT TEMPLATE</span>
+          </div>
+          <div class="score-box">
+            <div>
+              <div class="score-label">Technical Readiness Score</div>
+              <div class="sample-sub">Computed per audit + human QA</div>
+            </div>
+            <div class="score-scale">-- / 100</div>
+          </div>
+          <ul class="check-list">
+            <li class="check-item">
+              <div>
+                <strong>AI Crawler <code>robots.txt</code> Rules</strong>
+                <small>GPTBot · OAI-SearchBot · PerplexityBot · Google-Extended · ClaudeBot · Applebot-Extended · *</small>
+              </div>
+              <span class="pill pill-blue">CHECK</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <strong><code>llms.txt</code> Availability</strong>
+                <small>Presence · size · H1 · blockquote · sections · links</small>
+              </div>
+              <span class="pill pill-slate">FOUND / GAP</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <strong>JSON-LD Structured Data</strong>
+                <small>Organization · WebSite · Product · SoftwareApplication · FAQPage · Article</small>
+              </div>
+              <span class="pill pill-slate">PARSED</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <strong>Core HTML &amp; Meta Signals</strong>
+                <small>Title · meta description · canonical · H1 · robots sitemaps</small>
+              </div>
+              <span class="pill pill-blue">AUDITED</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <strong>Top 3 Prioritized Quick Wins</strong>
+                <small>Actionable fixes your team can ship directly</small>
+              </div>
+              <span class="pill pill-green">INCLUDED</span>
+            </li>
+          </ul>
+          <p class="sample-foot">
+            Illustrative format only — not a real customer report, score, or benchmark.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="evidence" class="band">
+      <div class="container">
+        <h2>Why Technical AI-Search Readiness Matters Now</h2>
+        <p class="section-lead">
+          Buyers increasingly encounter AI-generated answers before clicking search results. The benchmarks below come exclusively from cited industry research — no fabricated figures or guaranteed outcomes.
+        </p>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">61.3% → 73.3%</div>
+            <div class="metric-label">Branded Queries with AI Overviews</div>
+            <p class="metric-note">Monthly average growth from Jul to Sep 2026 across 92.5M US desktop branded crawls (peaking at <strong>82.91%</strong> on Sep 29, 2026).</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">73.5% → 78.3%</div>
+            <div class="metric-label">Non-Branded AI Overviews</div>
+            <p class="metric-note">Observed Jul–Sep 2026 across 140.2M US desktop non-branded crawls in the same study.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Up to 58%</div>
+            <div class="metric-label">Correlated #1 Organic CTR Drop</div>
+            <p class="metric-note">Correlation reported in Ahrefs' Feb 2026 update and restated in its Oct 2026 article. Results vary by query, market, and site.</p>
+          </div>
+        </div>
+        <p class="source-note">
+          <strong>Source note:</strong> Ahrefs Oct 2026 study (232.8M US desktop crawls, Jul–Sep 2026). Industry agency GEO retainers referenced in the same research pack typically range USD 2,000–12,000/mo (Peretz Agency &amp; Salienz Index 2026; median USD 6,850/mo per First Page Sage Q3 2026). Figures reflect cited US/global samples, not guaranteed performance for any individual domain.
+        </p>
+      </div>
+    </section>
+
+    <section id="audit" class="band alt">
+      <div class="container">
+        <h2>How the Free 1-Page Technical GEO Audit Works</h2>
+        <p class="section-lead">
+          Lightweight, transparent, and strictly public-URL-only. No CMS admin access, no login credentials, and no automated anti-bot bypasses.
+        </p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Share One Public URL</h3>
+            <p>Submit a public homepage or product page once the intake form is approved and unlocked. Never share passwords, internal docs, or private analytics.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Automated Check + Human QA</h3>
+            <p>Our checklist evaluates <code>robots.txt</code> AI crawler rules (incl. <code>ClaudeBot</code>, <code>GPTBot</code>, <code>PerplexityBot</code>), <code>llms.txt</code>, 6 JSON-LD schemas, and core HTML/meta signals (incl. <code>H1</code> &amp; sitemap directives), followed by human review.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Receive a 1-Page Action Brief</h3>
+            <p>Get a clear <code>0–100</code> technical readiness score plus <strong>Top 3 Quick Wins</strong> your team can inspect, approve, and ship without locking into a retainer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="band">
+      <div class="container">
+        <h2>Transparent Founding Pilot Pricing</h2>
+        <p class="section-lead">
+          Zero upfront charge during pre-launch validation. We test demand honestly via non-binding interest before formalizing billing or contracts.
+        </p>
+        <div class="pilot-grid">
+          <div class="pilot-card">
+            <div>
+              <span class="eyebrow" style="color:#0369a1;background:#e0f2fe;border-color:#bae6fd;">STEP 1 · AVAILABLE POST-APPROVAL</span>
+              <h3>Free 1-Page Technical GEO Audit</h3>
+              <div class="price-big">$0 <span style="font-size:0.95rem;font-weight:500;color:#64748b;">today</span></div>
+              <div class="price-meta">Public URLs only · No credit card · No obligation</div>
+              <ul class="pilot-list">
+                <li>AI crawler <code>robots.txt</code> directive review</li>
+                <li><code>llms.txt</code> structure &amp; <code>robots.txt</code> sitemap directives check</li>
+                <li>6 JSON-LD schemas &amp; core HTML/meta (incl. <code>H1</code>) review</li>
+                <li>Technical readiness score (<code>0–100</code>) + Top 3 Quick Wins</li>
+              </ul>
+            </div>
+            <a class="btn-ghost" style="background:#1f6feb;color:#fff;border-color:#1f6feb;justify-content:center;" href="mailto:orbiqcompany@gmail.com?subject=Free%201-Page%20GEO%20Audit%20request">Request free audit by email</a>
+          </div>
+
+          <div class="pilot-card highlight">
+            <div>
+              <span class="eyebrow">STEP 2 · OPTIONAL CONDITIONAL LOI</span>
+              <h3>Founding Pilot — Full GEO Audit &amp; Blueprint</h3>
+              <div class="price-big">est. $199 <span style="font-size:0.95rem;font-weight:500;color:#94a3b8;">one-time (post-launch)</span></div>
+              <div class="price-meta">$0 today via Non-Binding LOI · Planned regular range est. $299–$499</div>
+              <ul class="pilot-list">
+                <li>Simple 1-page <strong>Non-Binding Letter of Intent</strong> ($0 today)</li>
+                <li>Expanded buyer-prompt checks + prioritized fix blueprint</li>
+                <li>Human-reviewed recommendations ready for team approval</li>
+                <li><strong>Zero invoice or payment</strong> until formal entity, Terms, Refund Policy &amp; legal clearance are live</li>
+              </ul>
+            </div>
+            <a class="btn-ghost" style="background:#1f6feb;color:#fff;border-color:#1f6feb;justify-content:center;" href="mailto:orbiqcompany@gmail.com?subject=Free%201-Page%20GEO%20Audit%20request">Request free audit by email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-meta">
+        <span><strong>Orbiq</strong> (working name)</span>
+        <span>·</span>
+        <span>Early-stage, pre-incorporation</span>
+        <span>·</span>
+        <span>Privacy: we only use the email and public URL you send to deliver the audit; we do not sell or share them; request deletion any time.</span>
+        <span>·</span>
+        <span><a href="mailto:orbiqcompany@gmail.com">orbiqcompany@gmail.com</a></span>
+      </div>
+      <p style="margin:0;">
+        <strong>Disclaimer:</strong> Early validation offer — not a binding commercial offer, legal advice, or ranking guarantee. AI crawler checks and audit scores reflect publicly accessible technical signals at inspection time only. Third-party names mentioned (ChatGPT, Perplexity, Google AI Overviews, Ahrefs, First Page Sage) belong to their respective owners; no affiliation, sponsorship, or endorsement is implied.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
