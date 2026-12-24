@@ -4,963 +4,918 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Orbiq Company — Free 1-Page Technical GEO Audit</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18'/%3E%3C/svg%3E">
+  <title>Orbiq Company — Free 1-Page Technical GEO Audit for B2B SaaS</title>
+  <meta name="description" content="A free, human-reviewed 1-Page Technical GEO Audit for B2B SaaS teams: AI crawler robots.txt rules, llms.txt, JSON-LD schema, and core HTML signals. Public URLs only, $0 today.">
+  <meta name="theme-color" content="#0b1526">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1526'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='5' fill='none' stroke='%23ff6a3d' stroke-width='2' transform='rotate(-28 16 16)'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f7f6f2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* ---------- Design tokens ---------- */
     :root {
-      --bg-dark: #0b1120;
-      --bg-dark-elev: #111827;
-      --bg-dark-card: #162033;
-      --bg-light: #f8fafc;
-      --bg-white: #ffffff;
-      --border-dark: #263349;
-      --border-light: #e2e8f0;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --text-light: #f1f5f9;
-      --text-light-muted: #94a3b8;
-      --accent: #0ea5e9;
-      --accent-emerald: #10b981;
-      --warn-bg: #fef3c7;
-      --warn-border: #d97706;
-      --warn-text: #78350f;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --ink: #0b1526;
+      --ink-2: #13213a;
+      --ink-3: #1c2d4b;
+      --paper: #f7f6f2;
+      --paper-2: #efede6;
+      --white: #ffffff;
+      --text: #0b1526;
+      --text-2: #3b4759;
+      --text-3: #6a7486;
+      --on-ink: #f3f4f1;
+      --on-ink-2: #b8c0cd;
+      --on-ink-3: #8592a6;
+      --line: rgba(11, 21, 38, 0.09);
+      --line-ink: rgba(243, 244, 241, 0.10);
+      --accent: #ff6a3d;
+      --accent-hover: #f25525;
+      --accent-soft: rgba(255, 106, 61, 0.12);
+      --ok: #1f9d6b;
+      --ok-soft: rgba(31, 157, 107, 0.12);
+      --info: #2f6fe4;
+      --info-soft: rgba(47, 111, 228, 0.10);
+      --radius-s: 10px;
+      --radius-m: 16px;
+      --radius-l: 24px;
+      --shadow-1: 0 1px 2px rgba(11, 21, 38, 0.06), 0 2px 8px rgba(11, 21, 38, 0.04);
+      --shadow-2: 0 2px 4px rgba(11, 21, 38, 0.05), 0 12px 32px rgba(11, 21, 38, 0.08);
+      --shadow-3: 0 30px 80px -20px rgba(0, 0, 0, 0.55), 0 12px 30px -10px rgba(0, 0, 0, 0.35);
+      --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       font-family: var(--font-sans);
-      background: var(--bg-light);
-      color: var(--text-dark);
+      font-size: 16px;
       line-height: 1.6;
+      color: var(--text);
+      background: var(--paper);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-.container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .hero-wrap {
-      background: radial-gradient(circle at 80% 20%, #172a4a 0%, var(--bg-dark) 58%);
-      color: var(--text-light);
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    header.nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
-      gap: 16px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-light);
-    }
-
-    .brand-tag {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--text-light-muted);
-      border: 1px solid var(--border-dark);
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a {
-      color: var(--text-light-muted);
-      text-decoration: none;
-    }
-
-    .nav-links a:hover { color: var(--text-light); }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 40px;
-      padding: 56px 0 64px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #38bdf8;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0 0 18px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-    }
-
-    .hero-sub {
-      margin: 0 0 28px;
-      font-size: 1.08rem;
-      color: #cbd5e1;
-      max-width: 54ch;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-.btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #e2e8f0;
-      border: 1px solid var(--border-dark);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .btn-ghost:hover { border-color: #64748b; }
-
-    .trust-strip {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--text-light-muted);
-    }
-
-    .trust-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sample-card {
-      background: var(--bg-dark-card);
-      border: 1px solid var(--border-dark);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .sample-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 1px solid var(--border-dark);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-    }
-
-    .sample-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin: 0;
-      color: var(--text-light);
-    }
-
-    .sample-sub {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-light-muted);
-      margin-top: 3px;
-    }
-
-    .badge-template {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.12);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .score-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-dark-elev);
-      border: 1px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .score-label {
-      font-size: 0.78rem;
-      color: var(--text-light-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .score-scale {
-      font-family: var(--font-mono);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-
-    .check-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 9px;
-    }
-
-    .check-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: rgba(11, 17, 32, 0.6);
-      border: 1px solid var(--border-dark);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-    }
-
-    .check-item strong { display: block; color: var(--text-light); font-weight: 600; }
-    .check-item small { color: var(--text-light-muted); font-family: var(--font-mono); font-size: 0.72rem; }
-
-    .pill {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 3px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .pill-blue { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.35); }
-    .pill-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .pill-slate { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
-
-    .sample-foot {
-      margin-top: 12px;
-      font-size: 0.74rem;
-      color: var(--text-light-muted);
-      border-top: 1px dashed var(--border-dark);
-      padding-top: 10px;
-    }
-
-    section.band {
-      padding: 60px 0;
-    }
-
-    section.band.alt {
-      background: var(--bg-white);
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-      letter-spacing: -0.02em;
-    }
-
-    .section-lead {
-      margin: 0 0 30px;
-      color: var(--text-muted);
-      max-width: 68ch;
-      font-size: 0.98rem;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .metric-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
-    .metric-val {
-      font-family: var(--font-mono);
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-
-    .metric-label {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .metric-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .source-note {
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      border-left: 3px solid var(--accent);
-      padding-left: 12px;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .step-card {
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 28px;
-      height: 28px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: var(--bg-dark);
-      color: #38bdf8;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .step-card h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .pilot-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .pilot-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .pilot-card.highlight {
-      background: var(--bg-dark);
-      color: var(--text-light);
-      border-color: var(--border-dark);
-    }
-
-    .price-big {
-      font-family: var(--font-mono);
-      font-size: 2rem;
-      font-weight: 700;
-      margin: 8px 0 4px;
-    }
-
-    .price-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .pilot-card.highlight .price-meta { color: var(--text-light-muted); }
-
-    .pilot-list {
-      margin: 0 0 20px;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      display: grid;
-      gap: 8px;
-    }
-
-    .pilot-card.highlight .pilot-list { color: #cbd5e1; }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-      max-width: 820px;
-    }
-
-    details.faq-item {
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-
-    details.faq-item summary {
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    details.faq-item summary::-webkit-details-marker { display: none; }
-
-    details.faq-item summary::after {
-      content: "+";
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      color: var(--accent);
-    }
-
-    details.faq-item[open] summary::after { content: "−"; }
-
-    details.faq-item p {
-      margin: 12px 0 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .cta-panel {
-      background: var(--bg-dark);
-      color: var(--text-light);
-      border-radius: 18px;
-      padding: 36px 28px;
-      text-align: center;
-      border: 1px solid var(--border-dark);
-    }
-
-    .cta-panel h2 { margin-bottom: 10px; }
-
-    .cta-panel p {
-      color: #cbd5e1;
-      max-width: 56ch;
-      margin: 0 auto 22px;
-      font-size: 0.96rem;
-    }
-
-    footer {
-      background: var(--bg-dark-elev);
-      color: var(--text-light-muted);
-      border-top: 1px solid var(--border-dark);
-      padding: 36px 0 44px;
-      font-size: 0.82rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      color: #cbd5e1;
-    }
+    img, svg { display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 28px; }
 
     code {
       font-family: var(--font-mono);
-      font-size: 0.88em;
-      background: rgba(148, 163, 184, 0.16);
-      padding: 1px 5px;
-      border-radius: 4px;
+      font-size: 0.86em;
+      background: rgba(11, 21, 38, 0.06);
+      padding: 1px 6px;
+      border-radius: 5px;
+      letter-spacing: -0.01em;
     }
+    .on-ink code { background: rgba(243, 244, 241, 0.09); color: var(--on-ink); }
+    .report code, .form-card code { background: rgba(11, 21, 38, 0.06); color: var(--text); }
 
-    @media (max-width: 860px) {
-      .hero, .metrics-grid, .steps-grid, .pilot-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero { padding: 40px 0 48px; }
-      section.band { padding: 44px 0; }
+    /* ---------- Typography ---------- */
+    h1, h2, h3 { margin: 0; font-weight: 600; color: inherit; }
+    h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
     }
+    h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    h3 { font-size: 1.14rem; line-height: 1.3; letter-spacing: -0.015em; }
+    .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 18px;
+    }
+    .kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.6; }
+    .on-ink .kicker { color: var(--on-ink-3); }
+    .lead { font-size: 1.1rem; color: var(--text-2); max-width: 62ch; margin: 18px 0 0; }
+    .on-ink .lead { color: var(--on-ink-2); }
 
+    /* ---------- Buttons ---------- */
+    .btn {
+      --h: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: var(--h);
+      padding: 0 22px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease), background-color 0.2s ease, box-shadow 0.25s var(--ease), border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn:active { transform: translateY(1px) scale(0.99); }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      background: #1f6feb;
-      color: #ffffff;
-      border: 1px solid #1f6feb;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
+      background: var(--accent);
+      color: #1a0d07;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 24px -8px rgba(255, 106, 61, 0.65);
     }
-    .btn-primary:hover { background: #1a5fd0; }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #f1f5f9;
-      border: 1px solid #475569;
-      font-weight: 600;
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 14px 30px -10px rgba(255, 106, 61, 0.75); }
+    .btn-ghost-ink { color: var(--on-ink); background: rgba(243, 244, 241, 0.06); border-color: var(--line-ink); }
+    .btn-ghost-ink:hover { background: rgba(243, 244, 241, 0.12); }
+    .btn-ghost { color: var(--text); background: var(--white); border-color: var(--line); box-shadow: var(--shadow-1); }
+    .btn-ghost:hover { border-color: rgba(11, 21, 38, 0.2); transform: translateY(-1px); }
+    .btn-dark { color: var(--on-ink); background: var(--ink); }
+    .btn-dark:hover { background: var(--ink-3); transform: translateY(-1px); }
+    .btn-block { width: 100%; }
+    .btn-sm { --h: 36px; padding: 0 14px; font-size: 0.85rem; border-radius: 9px; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 21, 38, 0.72);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+      color: var(--on-ink);
+    }
+    .nav.scrolled { border-bottom-color: var(--line-ink); background: rgba(11, 21, 38, 0.9); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; font-size: 1.04rem; letter-spacing: -0.02em; }
+    .brand-mark { width: 30px; height: 30px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      color: var(--on-ink-2);
+      text-decoration: none;
       font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 9px;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
-    .btn-secondary:hover { border-color: #94a3b8; }
-    .btn-copy-inline {
-      display: inline-flex;
+    .nav-links a:hover { color: var(--on-ink); background: rgba(243, 244, 241, 0.07); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      display: none;
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line-ink);
+      background: rgba(243, 244, 241, 0.05);
+      color: var(--on-ink);
+      cursor: pointer;
+      align-items: center; justify-content: center;
+    }
+    .mobile-menu { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--ink);
+      color: var(--on-ink);
+      overflow: hidden;
+      margin-top: -68px;
+      padding-top: 68px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 520px at 85% 10%, rgba(47, 111, 228, 0.28), transparent 60%),
+        radial-gradient(700px 480px at 8% 100%, rgba(255, 106, 61, 0.14), transparent 60%);
+      pointer-events: none;
+    }
+    .orbit {
+      position: absolute;
+      right: -220px;
+      top: 50%;
+      width: 980px;
+      height: 980px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .orbit ellipse { fill: none; stroke: rgba(243, 244, 241, 0.08); stroke-width: 1; }
+    .orbit .sat { fill: var(--accent); }
+    .orbit .spin { transform-origin: 490px 490px; animation: spin 60s linear infinite; }
+    .orbit .spin.slow { animation-duration: 95s; animation-direction: reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 56px;
       align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      margin-left: 6px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      font-size: 0.78rem;
+      padding-block: 88px 96px;
+    }
+    .hero h1 .serif { color: var(--accent); }
+    .hero-sub { font-size: 1.16rem; line-height: 1.6; color: var(--on-ink-2); max-width: 54ch; margin: 24px 0 34px; }
+    .hero-sub strong { color: var(--on-ink); font-weight: 600; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.9rem; color: var(--on-ink-2); }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 8px; }
+    .trust-strip svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+    /* Report card (illustrative) */
+    .report {
+      position: relative;
+      background: var(--paper);
+      color: var(--text);
+      border-radius: var(--radius-l);
+      padding: 26px;
+      box-shadow: var(--shadow-3);
+      transform: rotate(0.6deg);
+      transition: transform 0.6s var(--ease);
+    }
+    .report:hover { transform: rotate(0deg) translateY(-4px); }
+    .report::after {
+      content: "";
+      position: absolute;
+      inset: 10px -10px -10px 10px;
+      border-radius: var(--radius-l);
+      background: rgba(243, 244, 241, 0.06);
+      z-index: -1;
+    }
+    .report-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 18px; border-bottom: 1px dashed rgba(11, 21, 38, 0.16); }
+    .report-title { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; margin: 0; }
+    .report-domain { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-3); margin-top: 3px; }
+    .tag-template {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
       font-weight: 600;
-      cursor: pointer;
+      letter-spacing: 0.08em;
+      color: #8a4b00;
+      background: #fdf0d5;
+      padding: 5px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
-    .btn-copy-inline:hover { background: #cbd5e1; }
-    .request-card {
-      background: #0f172a;
-      color: #f1f5f9;
-      border: 1px solid #263349;
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    .request-card h2 { color: #f8fafc; margin-bottom: 8px; }
-    .request-card .req-lead { color: #cbd5e1; margin: 0 0 18px; line-height: 1.55; }
-    .email-bar {
+    .score-row { display: flex; align-items: center; gap: 18px; padding: 18px 0; }
+    .ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+    .ring svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+    .ring .track { fill: none; stroke: rgba(11, 21, 38, 0.08); stroke-width: 7; }
+    .ring .arc { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 60 226; animation: scan 2.4s linear infinite; transform-origin: 42px 42px; }
+    .ring.done .arc { animation: none; stroke: var(--ink); stroke-dasharray: 0 286; }
+    @keyframes scan { to { transform: rotate(360deg); } }
+    .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.02em; }
+    .ring-label small { display: block; font-size: 0.62rem; color: var(--text-3); font-weight: 500; text-align: center; margin-top: -2px; }
+    .score-copy strong { display: block; font-size: 0.95rem; letter-spacing: -0.01em; }
+    .score-copy span { font-size: 0.84rem; color: var(--text-3); }
+
+    .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .check-item {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #162033;
-      border: 1px solid #334155;
-      margin-bottom: 18px;
-      font-size: 0.92rem;
-    }
-    .email-bar code { color: #7dd3fc; font-size: 0.95rem; }
-    .mode-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .mode-btn {
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: #162033;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      text-align: left;
-    }
-    .mode-btn.active {
-      background: #172554;
-      color: #e0f2fe;
-      border-color: #38bdf8;
-    }
-    .req-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 12px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-1);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
     }
-    .field label {
-      display: block;
-      font-size: 0.84rem;
+    .check-item.pending { opacity: 0.45; transform: translateX(6px); }
+    .check-item strong { display: block; font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em; }
+    .check-item small { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-3); line-height: 1.45; margin-top: 2px; }
+    .check-item code { font-size: 0.82em; }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 5px;
+      letter-spacing: 0.06em;
+      padding: 5px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
-    .field input, .field textarea {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b1120;
-      color: #f8fafc;
+    .pill-scan { background: rgba(11, 21, 38, 0.06); color: var(--text-3); }
+    .pill-info { background: var(--info-soft); color: #1f4fb0; }
+    .pill-ok { background: var(--ok-soft); color: #137450; }
+    .pill-neutral { background: rgba(11, 21, 38, 0.07); color: var(--text-2); }
+    .report-foot { margin: 16px 0 0; font-size: 0.75rem; color: var(--text-3); }
+
+    /* ---------- Crawler strip ---------- */
+    .crawlers { background: var(--ink-2); color: var(--on-ink-3); border-top: 1px solid var(--line-ink); }
+    .crawlers-inner { display: flex; align-items: center; gap: 28px; height: 74px; }
+    .crawlers-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .marquee { position: relative; overflow: hidden; flex: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track { display: flex; gap: 44px; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee-track span { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; color: var(--on-ink-2); white-space: nowrap; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    section.band { padding: 112px 0; }
+    section.band.alt { background: var(--white); }
+    .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+    .section-head .lead { margin: 0; }
+    .section-head.center { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .section-head.center .lead { margin-top: 16px; }
+    .section-head.center .kicker::before { display: none; }
+
+    /* Evidence */
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-radius: var(--radius-m); overflow: hidden; box-shadow: var(--shadow-2); }
+    .metric { background: var(--white); padding: 34px 30px 30px; }
+    .metric-val { font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+    .metric-val .arrow { color: var(--accent); font-weight: 500; margin: 0 2px; }
+    .metric-label { font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .metric-note { margin: 0; font-size: 0.9rem; color: var(--text-2); }
+    .source-note { margin: 24px 0 0; font-size: 0.82rem; color: var(--text-3); max-width: 100ch; }
+    .source-note strong { color: var(--text-2); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; position: relative; }
+    .step {
+      position: relative;
+      background: var(--paper);
+      border-radius: var(--radius-m);
+      padding: 30px 28px 32px;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s ease;
+    }
+    .step:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); background: var(--white); }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--on-ink);
+      font-family: var(--font-mono);
+      font-weight: 600;
       font-size: 0.92rem;
-      font-family: inherit;
+      margin-bottom: 22px;
     }
-    .field input:focus, .field textarea:focus {
-      outline: 2px solid #38bdf8;
-      outline-offset: 1px;
-    }
-    .field-help { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
-    .consent-box {
-      margin: 14px 0;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #162033;
-      border: 1px solid #334155;
+    .step h3 { margin-bottom: 10px; }
+    .step p { margin: 0; font-size: 0.95rem; color: var(--text-2); }
+    .step-meta { margin-top: 18px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-3); letter-spacing: 0.04em; }
+
+    /* Pricing */
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .plan {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.45;
+      background: var(--white);
+      border-radius: var(--radius-l);
+      padding: 36px 34px 34px;
+      box-shadow: var(--shadow-2);
     }
-    .consent-box.error { border-color: #f87171; background: #2c1418; }
-    .consent-item { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
-    .consent-item input { margin-top: 3px; flex-shrink: 0; }
-    .req-preview {
-      margin: 12px 0 16px;
-      padding: 12px 14px;
+    .plan-dark { background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-3); position: relative; overflow: hidden; }
+    .plan-dark::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 300px at 100% 0%, rgba(47, 111, 228, 0.25), transparent 65%); pointer-events: none; }
+    .plan > * { position: relative; }
+    .plan-step { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+    .plan-dark .plan-step { color: var(--on-ink-3); }
+    .plan h3 { font-size: 1.3rem; margin-bottom: 22px; }
+    .price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .price-big { font-size: 3.2rem; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+    .price-unit { font-size: 0.95rem; color: var(--text-3); }
+    .plan-dark .price-unit { color: var(--on-ink-3); }
+    .price-meta { font-size: 0.88rem; color: var(--text-2); margin-bottom: 26px; }
+    .plan-dark .price-meta { color: var(--on-ink-2); }
+    .plan-list { list-style: none; margin: 0 0 32px; padding: 26px 0 0; border-top: 1px solid var(--line); display: grid; gap: 13px; flex: 1; align-content: start; }
+    .plan-dark .plan-list { border-top-color: var(--line-ink); color: var(--on-ink-2); }
+    .plan-list li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 0.95rem; }
+    .plan-list svg { width: 18px; height: 18px; margin-top: 3px; color: var(--ok); }
+    .plan-dark .plan-list svg { color: var(--accent); }
+    .plan-dark .plan-list strong { color: var(--on-ink); }
+
+    /* FAQ */
+    .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+    .faq-wrap .section-head { margin: 0; grid-template-columns: 1fr; position: sticky; top: 110px; }
+    .faq-wrap .section-head .lead { margin-top: 16px; }
+    .faq-contact { margin-top: 28px; font-size: 0.92rem; color: var(--text-2); }
+    .faq-contact a { color: var(--text); font-weight: 600; text-decoration-color: rgba(11, 21, 38, 0.3); text-underline-offset: 3px; }
+    .faq-list { display: grid; gap: 10px; }
+    details.faq {
+      background: var(--paper);
+      border-radius: 14px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    details.faq[open] { background: var(--white); box-shadow: var(--shadow-2); }
+    details.faq summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+      font-weight: 600;
+      font-size: 1.01rem;
+      letter-spacing: -0.01em;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    .faq-icon { position: relative; width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; background: rgba(11, 21, 38, 0.06); transition: transform 0.35s var(--ease), background-color 0.3s ease; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; background: var(--text); border-radius: 2px; transform: translate(-50%, -50%); }
+    .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.35s var(--ease); }
+    details.faq[open] .faq-icon { background: var(--accent-soft); }
+    details.faq[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    details.faq p { margin: 0; padding: 0 22px 22px; font-size: 0.95rem; color: var(--text-2); max-width: 70ch; }
+
+    /* ---------- Request ---------- */
+    .request { background: var(--ink); color: var(--on-ink); position: relative; overflow: hidden; }
+    .request::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 500px at 0% 0%, rgba(255, 106, 61, 0.12), transparent 60%), radial-gradient(800px 500px at 100% 100%, rgba(47, 111, 228, 0.2), transparent 60%); pointer-events: none; }
+    .request-grid { position: relative; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: start; }
+    .request-intro h2 { margin-bottom: 0; }
+    .req-steps { list-style: none; padding: 0; margin: 34px 0 30px; display: grid; gap: 16px; }
+    .req-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; color: var(--on-ink-2); font-size: 0.95rem; }
+    .req-steps b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(243, 244, 241, 0.08); color: var(--on-ink); font-family: var(--font-mono); font-size: 0.82rem; }
+    .req-steps strong { color: var(--on-ink); display: block; font-weight: 600; }
+    .email-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 14px 14px 18px;
+      border-radius: 14px;
+      background: rgba(243, 244, 241, 0.05);
+      border: 1px solid var(--line-ink);
+    }
+    .email-bar small { display: block; font-size: 0.74rem; color: var(--on-ink-3); font-family: var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+    .email-bar .addr { font-family: var(--font-mono); font-size: 0.98rem; color: var(--on-ink); }
+
+    .form-card {
+      background: var(--paper);
+      color: var(--text);
+      border-radius: var(--radius-l);
+      padding: 32px;
+      box-shadow: var(--shadow-3);
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(11, 21, 38, 0.06);
+      border-radius: 13px;
+      margin-bottom: 24px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      padding: 11px 12px;
       border-radius: 10px;
-      background: #020617;
-      border: 1px solid #1e293b;
-      color: #cbd5e1;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.3;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mode-btn strong { display: block; font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em; }
+    .mode-btn span { display: block; font-size: 0.76rem; color: var(--text-3); margin-top: 2px; }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active { background: var(--white); color: var(--text); box-shadow: var(--shadow-1); }
+
+    .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 7px; letter-spacing: -0.005em; }
+    .field label em { font-style: normal; font-weight: 500; color: var(--text-3); }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(11, 21, 38, 0.12);
+      background: var(--white);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      resize: vertical;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #9aa2b1; }
+    .field input:hover, .field textarea:hover { border-color: rgba(11, 21, 38, 0.22); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(11, 21, 38, 0.08); }
+    .field input.invalid { border-color: #d6453d; box-shadow: 0 0 0 4px rgba(214, 69, 61, 0.1); }
+    .field-help { font-size: 0.78rem; color: var(--text-3); margin-top: 6px; }
+
+    .consent-box { margin: 18px 0; display: grid; gap: 10px; border-radius: 12px; transition: box-shadow 0.25s ease, background-color 0.25s ease; }
+    .consent-box.error { background: #fdecea; box-shadow: 0 0 0 4px #fdecea; }
+    .consent-item { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; cursor: pointer; font-size: 0.85rem; line-height: 1.5; color: var(--text-2); }
+    .consent-item input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ink); cursor: pointer; }
+    .consent-item strong { color: var(--text); }
+
+    .preview-wrap { margin: 4px 0 20px; }
+    .preview-wrap summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--text-2); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+    .preview-wrap summary::-webkit-details-marker { display: none; }
+    .preview-wrap summary::before { content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform 0.25s var(--ease); }
+    .preview-wrap[open] summary::before { transform: rotate(45deg); }
+    .req-preview {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--on-ink-2);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 220px;
+      max-height: 230px;
       overflow-y: auto;
     }
-    .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      min-height: 1.2em;
-      color: #7dd3fc;
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action-row .btn-primary { grid-column: 1 / -1; --h: 54px; font-size: 1rem; }
+    .status-msg { margin-top: 12px; font-size: 0.88rem; min-height: 1.4em; color: var(--text-2); }
+    .status-msg.err { color: #c0392b; }
+    .status-msg.ok { color: var(--ok); }
+
+    /* ---------- Footer ---------- */
+    footer { background: #070e1a; color: var(--on-ink-3); padding: 56px 0 48px; font-size: 0.85rem; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line-ink); margin-bottom: 26px; }
+    .footer-top .brand { color: var(--on-ink); }
+    .footer-tag { margin: 10px 0 0; max-width: 46ch; }
+    .footer-contact { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .footer-contact a { color: var(--on-ink); font-family: var(--font-mono); text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .btn-copy-inline { border: 1px solid var(--line-ink); background: rgba(243, 244, 241, 0.06); color: var(--on-ink); padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease; }
+    .btn-copy-inline:hover { background: rgba(243, 244, 241, 0.14); }
+    .footer-privacy { margin: 0 0 14px; color: var(--on-ink-2); }
+    .footer-disclaimer { margin: 0; line-height: 1.65; max-width: 120ch; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: 0.08s; }
+    .reveal.d2 { transition-delay: 0.16s; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; padding-block: 64px 72px; }
+      .report { transform: none; max-width: 560px; }
+      .section-head { grid-template-columns: 1fr; gap: 0; }
+      .section-head .lead { margin-top: 16px; }
+      .metrics, .steps { grid-template-columns: 1fr; }
+      .plans, .faq-wrap, .request-grid { grid-template-columns: 1fr; }
+      .faq-wrap { gap: 32px; }
+      .faq-wrap .section-head { position: static; }
+      .request-grid { gap: 40px; }
+      section.band { padding: 80px 0; }
+      .nav-links, .nav-cta .btn { display: none; }
+      .menu-btn { display: inline-flex; }
+      .mobile-menu.open {
+        display: grid;
+        gap: 2px;
+        padding: 8px 20px 20px;
+        background: rgba(11, 21, 38, 0.97);
+        border-bottom: 1px solid var(--line-ink);
+      }
+      .mobile-menu a { color: var(--on-ink-2); text-decoration: none; padding: 12px 8px; font-weight: 500; border-radius: 8px; }
+      .mobile-menu a:hover { background: rgba(243, 244, 241, 0.06); color: var(--on-ink); }
+      .mobile-menu .btn { margin-top: 10px; }
+      .orbit { opacity: 0.35; right: -480px; }
     }
-    .status-msg.err { color: #fca5a5; }
-    .status-msg.ok { color: #86efac; }
-    @media (max-width: 720px) {
-      .mode-row, .req-grid { grid-template-columns: 1fr; }
-      .request-card { padding: 20px; }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero-grid { padding-block: 48px 56px; }
+      .hero-sub { font-size: 1.04rem; }
+      .cta-row .btn { width: 100%; }
+      .report { padding: 20px; }
+      .check-item small { display: none; }
+      .crawlers-label { display: none; }
+      .metric { padding: 28px 24px; }
+      .plan { padding: 28px 24px; }
+      .form-card { padding: 22px; }
+      .seg, .req-grid, .action-row { grid-template-columns: 1fr; }
+      .email-bar { padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="hero-wrap">
-    <div class="container">
-      <header class="nav">
-        <div class="brand">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/>
-          </svg>
-          <span>Orbiq Company</span>
-        </div>
-        <nav class="nav-links" aria-label="Page navigation">
-          <a href="#evidence">Evidence</a>
-          <a href="#audit">1-Page Audit</a>
-          <a href="#pilot">Founding Pilot</a>
-          <a href="#faq">FAQ</a>
-          <a href="#request">Request</a>
-        </nav>
-      </header>
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Orbiq Company home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#16243f"/>
+          <ellipse cx="16" cy="16" rx="11" ry="5" fill="none" stroke="#ff6a3d" stroke-width="2" transform="rotate(-28 16 16)"/>
+          <circle cx="16" cy="16" r="4.5" fill="#f7f6f2"/>
+        </svg>
+        <span>Orbiq Company</span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#evidence">Why now</a>
+        <a href="#audit">How it works</a>
+        <a href="#pilot">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="#request" data-request-mode="audit" id="nav-cta">Get free audit</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#evidence">Why now</a>
+      <a href="#audit">How it works</a>
+      <a href="#pilot">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-block" href="#request" data-request-mode="audit">Request free 1-page audit</a>
+    </div>
+  </header>
 
-      <div class="hero">
-        <div>
-          <span class="eyebrow">PRE-LAUNCH RESEARCH · PUBLIC URLS ONLY</span>
-          <h1>Find Out Why AI Search Skips Your Brand.</h1>
-          <p class="hero-sub">
-            A free, human-reviewed <strong>1-Page Technical GEO Audit</strong> for B2B SaaS teams and agencies — inspecting AI crawler rules, <code>llms.txt</code>, JSON-LD schema, and core HTML signals without logins or credit cards.
-          </p>
-          <div class="cta-row">
-            <a class="btn-primary" href="#request" data-request-mode="audit">Request Free 1-Page Audit</a>
-            <a class="btn-ghost" href="#audit">Inspect Sample Checklist</a>
+  <!-- Hero -->
+  <div class="hero on-ink" id="top">
+    <svg class="orbit" viewBox="0 0 980 980" aria-hidden="true">
+      <g class="spin"><ellipse cx="490" cy="490" rx="470" ry="190" transform="rotate(-24 490 490)"/><circle class="sat" cx="910" cy="300" r="5"/></g>
+      <g class="spin slow"><ellipse cx="490" cy="490" rx="360" ry="140" transform="rotate(-24 490 490)"/><circle class="sat" cx="170" cy="620" r="3.5" opacity="0.7"/></g>
+      <ellipse cx="490" cy="490" rx="250" ry="96" transform="rotate(-24 490 490)"/>
+    </svg>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="kicker">Pre-launch research · Public URLs only</div>
+        <h1>Find out why AI search <span class="serif">skips</span> your brand.</h1>
+        <p class="hero-sub">
+          A free, human-reviewed <strong>1-Page Technical GEO Audit</strong> for B2B SaaS teams and agencies — inspecting AI crawler rules, <code>llms.txt</code>, JSON-LD schema, and core HTML signals. No logins, no credit card.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#request" data-request-mode="audit" id="hero-cta">
+            Request free 1-page audit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost-ink" href="#audit" id="hero-secondary">See what we check</a>
+        </div>
+        <div class="trust-strip">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>$0 today — no card required</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Public URLs only</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No ranking guarantees</span>
+        </div>
+      </div>
+
+      <aside class="report reveal d1" aria-label="Illustrative technical audit checklist template">
+        <div class="report-head">
+          <div>
+            <p class="report-title">Sample Technical GEO Checklist</p>
+            <div class="report-domain">domain: example-saas.invalid</div>
           </div>
-          <div class="trust-strip">
-            <span>✓ $0 today — no card required</span>
-            <span>✓ Public URLs only</span>
-            <span>✓ No ranking guarantees</span>
+          <span class="tag-template">FORMAT TEMPLATE</span>
+        </div>
+        <div class="score-row">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="track" cx="42" cy="42" r="36"/><circle class="arc" cx="42" cy="42" r="36"/></svg>
+            <div class="ring-label"><div>--<small>/ 100</small></div></div>
+          </div>
+          <div class="score-copy">
+            <strong>Technical Readiness Score</strong>
+            <span>Computed per audit + human QA</span>
           </div>
         </div>
+        <ul class="check-list" id="check-list">
+          <li class="check-item" data-final="CHECK" data-cls="pill-info">
+            <div><strong>AI crawler <code>robots.txt</code> rules</strong><small>GPTBot · OAI-SearchBot · PerplexityBot · Google-Extended · ClaudeBot · Applebot-Extended · *</small></div>
+            <span class="pill pill-info">CHECK</span>
+          </li>
+          <li class="check-item" data-final="FOUND / GAP" data-cls="pill-neutral">
+            <div><strong><code>llms.txt</code> availability</strong><small>Presence · size · H1 · blockquote · sections · links</small></div>
+            <span class="pill pill-neutral">FOUND / GAP</span>
+          </li>
+          <li class="check-item" data-final="PARSED" data-cls="pill-neutral">
+            <div><strong>JSON-LD structured data</strong><small>Organization · WebSite · Product · SoftwareApplication · FAQPage · Article</small></div>
+            <span class="pill pill-neutral">PARSED</span>
+          </li>
+          <li class="check-item" data-final="AUDITED" data-cls="pill-info">
+            <div><strong>Core HTML &amp; meta signals</strong><small>Title · meta description · canonical · H1 · robots sitemaps</small></div>
+            <span class="pill pill-info">AUDITED</span>
+          </li>
+          <li class="check-item" data-final="INCLUDED" data-cls="pill-ok">
+            <div><strong>Top 3 prioritized quick wins</strong><small>Actionable fixes your team can ship directly</small></div>
+            <span class="pill pill-ok">INCLUDED</span>
+          </li>
+        </ul>
+        <p class="report-foot">Illustrative format only — not a real customer report, score, or benchmark.</p>
+      </aside>
+    </div>
+  </div>
 
-        <aside class="sample-card" aria-label="Illustrative technical audit checklist template">
-          <div class="sample-head">
-            <div>
-              <p class="sample-title">Sample Technical GEO Checklist</p>
-              <div class="sample-sub">domain: example-saas.invalid</div>
-            </div>
-            <span class="badge-template">FORMAT TEMPLATE</span>
-          </div>
-          <div class="score-box">
-            <div>
-              <div class="score-label">Technical Readiness Score</div>
-              <div class="sample-sub">Computed per audit + human QA</div>
-            </div>
-            <div class="score-scale">-- / 100</div>
-          </div>
-          <ul class="check-list">
-            <li class="check-item">
-              <div>
-                <strong>AI Crawler <code>robots.txt</code> Rules</strong>
-                <small>GPTBot · OAI-SearchBot · PerplexityBot · Google-Extended · ClaudeBot · Applebot-Extended · *</small>
-              </div>
-              <span class="pill pill-blue">CHECK</span>
-            </li>
-            <li class="check-item">
-              <div>
-                <strong><code>llms.txt</code> Availability</strong>
-                <small>Presence · size · H1 · blockquote · sections · links</small>
-              </div>
-              <span class="pill pill-slate">FOUND / GAP</span>
-            </li>
-            <li class="check-item">
-              <div>
-                <strong>JSON-LD Structured Data</strong>
-                <small>Organization · WebSite · Product · SoftwareApplication · FAQPage · Article</small>
-              </div>
-              <span class="pill pill-slate">PARSED</span>
-            </li>
-            <li class="check-item">
-              <div>
-                <strong>Core HTML &amp; Meta Signals</strong>
-                <small>Title · meta description · canonical · H1 · robots sitemaps</small>
-              </div>
-              <span class="pill pill-blue">AUDITED</span>
-            </li>
-            <li class="check-item">
-              <div>
-                <strong>Top 3 Prioritized Quick Wins</strong>
-                <small>Actionable fixes your team can ship directly</small>
-              </div>
-              <span class="pill pill-green">INCLUDED</span>
-            </li>
-          </ul>
-          <p class="sample-foot">
-            Illustrative format only — not a real customer report, score, or benchmark.
-          </p>
-        </aside>
+  <!-- Crawler strip -->
+  <div class="crawlers" aria-label="AI crawlers covered by the robots.txt check">
+    <div class="container crawlers-inner">
+      <span class="crawlers-label">Access rules we check</span>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>GPTBot</span><span>OAI-SearchBot</span><span>PerplexityBot</span><span>ClaudeBot</span><span>Google-Extended</span><span>Applebot-Extended</span><span>llms.txt</span><span>JSON-LD</span><span>sitemap.xml</span>
+          <span aria-hidden="true">GPTBot</span><span aria-hidden="true">OAI-SearchBot</span><span aria-hidden="true">PerplexityBot</span><span aria-hidden="true">ClaudeBot</span><span aria-hidden="true">Google-Extended</span><span aria-hidden="true">Applebot-Extended</span><span aria-hidden="true">llms.txt</span><span aria-hidden="true">JSON-LD</span><span aria-hidden="true">sitemap.xml</span>
+        </div>
       </div>
     </div>
   </div>
 
   <main>
+    <!-- Evidence -->
     <section id="evidence" class="band">
       <div class="container">
-        <h2>Why Technical AI-Search Readiness Matters Now</h2>
-        <p class="section-lead">
-          Buyers increasingly encounter AI-generated answers before clicking search results. The benchmarks below come exclusively from cited industry research — no fabricated figures or guaranteed outcomes.
-        </p>
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-val">61.3% → 73.3%</div>
-            <div class="metric-label">Branded Queries with AI Overviews</div>
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Why now</div>
+            <h2>Buyers meet AI answers <span class="serif">before</span> they click.</h2>
+          </div>
+          <p class="lead">The benchmarks below come exclusively from cited industry research — no fabricated figures or guaranteed outcomes.</p>
+        </div>
+        <div class="metrics reveal d1">
+          <div class="metric">
+            <div class="metric-val">61.3%<span class="arrow">→</span>73.3%</div>
+            <div class="metric-label">Branded queries with AI Overviews</div>
             <p class="metric-note">Monthly average growth from Jul to Sep 2026 across 92.5M US desktop branded crawls (peaking at <strong>82.91%</strong> on Sep 29, 2026).</p>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">73.5% → 78.3%</div>
-            <div class="metric-label">Non-Branded AI Overviews</div>
+          <div class="metric">
+            <div class="metric-val">73.5%<span class="arrow">→</span>78.3%</div>
+            <div class="metric-label">Non-branded AI Overviews</div>
             <p class="metric-note">Observed Jul–Sep 2026 across 140.2M US desktop non-branded crawls in the same study.</p>
           </div>
-          <div class="metric-card">
+          <div class="metric">
             <div class="metric-val">Up to 58%</div>
-            <div class="metric-label">Correlated #1 Organic CTR Drop</div>
+            <div class="metric-label">Correlated #1 organic CTR drop</div>
             <p class="metric-note">Correlation reported in Ahrefs' Feb 2026 update and restated in its Oct 2026 article. Results vary by query, market, and site.</p>
           </div>
         </div>
-        <p class="source-note">
+        <p class="source-note reveal">
           <strong>Source note:</strong> Ahrefs Oct 2026 study (232.8M US desktop crawls, Jul–Sep 2026). Industry agency GEO retainers referenced in the same research pack typically range USD 2,000–12,000/mo (Peretz Agency &amp; Salienz Index 2026; median USD 6,850/mo per First Page Sage Q3 2026). Figures reflect cited US/global samples, not guaranteed performance for any individual domain.
         </p>
       </div>
     </section>
 
+    <!-- How it works -->
     <section id="audit" class="band alt">
       <div class="container">
-        <h2>How the Free 1-Page Technical GEO Audit Works</h2>
-        <p class="section-lead">
-          Lightweight, transparent, and strictly public-URL-only. No CMS admin access, no login credentials, and no automated anti-bot bypasses.
-        </p>
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h3>Share One Public URL</h3>
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">How it works</div>
+            <h2>One public URL in. <span class="serif">One clear page</span> out.</h2>
+          </div>
+          <p class="lead">Lightweight, transparent, and strictly public-URL-only. No CMS admin access, no login credentials, and no automated anti-bot bypasses.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Share one public URL</h3>
             <p>Submit a public homepage or product page by email. Never share passwords, internal docs, or private analytics.</p>
+            <div class="step-meta">~1 MINUTE</div>
           </div>
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h3>Automated Check + Human QA</h3>
+          <div class="step reveal d1">
+            <span class="step-num">02</span>
+            <h3>Automated check + human QA</h3>
             <p>Our checklist evaluates <code>robots.txt</code> AI crawler rules (incl. <code>ClaudeBot</code>, <code>GPTBot</code>, <code>PerplexityBot</code>), <code>llms.txt</code>, 6 JSON-LD schemas, and core HTML/meta signals (incl. <code>H1</code> &amp; sitemap directives), followed by human review.</p>
+            <div class="step-meta">REVIEWED BY A HUMAN</div>
           </div>
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h3>Receive a 1-Page Action Brief</h3>
+          <div class="step reveal d2">
+            <span class="step-num">03</span>
+            <h3>Receive a 1-page action brief</h3>
             <p>Get a clear <code>0–100</code> technical readiness score plus <strong>Top 3 Quick Wins</strong> your team can inspect, approve, and ship without locking into a retainer.</p>
+            <div class="step-meta">NO RETAINER REQUIRED</div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Pricing -->
     <section id="pilot" class="band">
       <div class="container">
-        <h2>Transparent Founding Pilot Pricing</h2>
-        <p class="section-lead">
-          Zero upfront charge during pre-launch validation. We test demand honestly via non-binding interest before formalizing billing or contracts.
-        </p>
-        <div class="pilot-grid">
-          <div class="pilot-card">
-            <div>
-              <span class="eyebrow" style="color:#0369a1;background:#e0f2fe;border-color:#bae6fd;">STEP 1 · FREE PUBLIC-URL AUDIT</span>
-              <h3>Free 1-Page Technical GEO Audit</h3>
-              <div class="price-big">$0 <span style="font-size:0.95rem;font-weight:500;color:#64748b;">today</span></div>
-              <div class="price-meta">Public URLs only · No credit card · No obligation</div>
-              <ul class="pilot-list">
-                <li>AI crawler <code>robots.txt</code> directive review</li>
-                <li><code>llms.txt</code> structure &amp; <code>robots.txt</code> sitemap directives check</li>
-                <li>6 JSON-LD schemas &amp; core HTML/meta (incl. <code>H1</code>) review</li>
-                <li>Technical readiness score (<code>0–100</code>) + Top 3 Quick Wins</li>
-              </ul>
-            </div>
-            <a class="btn-primary" style="width:100%;" href="#request" data-request-mode="audit">Request Free 1-Page Audit ($0)</a>
+        <div class="section-head center reveal">
+          <div class="kicker">Transparent pricing</div>
+          <h2>Start at <span class="serif">$0</span>. Decide later.</h2>
+          <p class="lead">Zero upfront charge during pre-launch validation. We test demand honestly via non-binding interest before formalizing billing or contracts.</p>
+        </div>
+        <div class="plans">
+          <div class="plan reveal">
+            <div class="plan-step">Step 1 · Free public-URL audit</div>
+            <h3>Free 1-Page Technical GEO Audit</h3>
+            <div class="price"><span class="price-big">$0</span><span class="price-unit">today</span></div>
+            <div class="price-meta">Public URLs only · No credit card · No obligation</div>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>AI crawler <code>robots.txt</code> directive review</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><code>llms.txt</code> structure &amp; <code>robots.txt</code> sitemap directives check</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>6 JSON-LD schemas &amp; core HTML/meta (incl. <code>H1</code>) review</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Technical readiness score (<code>0–100</code>) + Top 3 Quick Wins</span></li>
+            </ul>
+            <a class="btn btn-dark btn-block" href="#request" data-request-mode="audit" id="plan-audit-cta">Request free 1-page audit ($0)</a>
           </div>
 
-          <div class="pilot-card highlight">
-            <div>
-              <span class="eyebrow">STEP 2 · OPTIONAL CONDITIONAL LOI</span>
-              <h3>Founding Pilot — Full GEO Audit &amp; Blueprint</h3>
-              <div class="price-big">est. $199 <span style="font-size:0.95rem;font-weight:500;color:#94a3b8;">one-time (post-launch)</span></div>
-              <div class="price-meta">$0 today via Non-Binding LOI · Planned regular range est. $299–$499</div>
-              <ul class="pilot-list">
-                <li>Simple 1-page <strong>Non-Binding Letter of Intent</strong> ($0 today)</li>
-                <li>Expanded buyer-prompt checks + prioritized fix blueprint</li>
-                <li>Human-reviewed recommendations ready for team approval</li>
-                <li><strong>Zero invoice or payment</strong> until formal entity, Terms, Refund Policy &amp; legal clearance are live</li>
-              </ul>
-            </div>
-            <a class="btn-primary" style="width:100%;" href="#request" data-request-mode="pilot">Express Non-Binding Interest ($0 today)</a>
+          <div class="plan plan-dark on-ink reveal d1">
+            <div class="plan-step">Step 2 · Optional conditional LOI</div>
+            <h3>Founding Pilot — Full GEO Audit &amp; Blueprint</h3>
+            <div class="price"><span class="price-big">est. $199</span><span class="price-unit">one-time (post-launch)</span></div>
+            <div class="price-meta">$0 today via Non-Binding LOI · Planned regular range est. $299–$499</div>
+            <ul class="plan-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Simple 1-page <strong>Non-Binding Letter of Intent</strong> ($0 today)</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Expanded buyer-prompt checks + prioritized fix blueprint</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Human-reviewed recommendations ready for team approval</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Zero invoice or payment</strong> until formal entity, Terms, Refund Policy &amp; legal clearance are live</span></li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#request" data-request-mode="pilot" id="plan-pilot-cta">Express non-binding interest ($0 today)</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ -->
     <section id="faq" class="band alt">
-      <div class="container">
-        <h2>Frequently Asked Questions</h2>
-        <p class="section-lead">Straight answers about scope, technical limitations, and pre-launch privacy.</p>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Do you guarantee AI rankings, citations, or traffic increases?</summary>
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">FAQ</div>
+            <h2>Straight <span class="serif">answers</span>.</h2>
+          </div>
+          <p class="lead">Scope, technical limitations, and pre-launch privacy — explained plainly.</p>
+          <p class="faq-contact">Still unsure? Email <a href="mailto:orbiqcompany@gmail.com">orbiqcompany@gmail.com</a></p>
+        </div>
+        <div class="faq-list reveal d1">
+          <details class="faq" open>
+            <summary>Do you guarantee AI rankings, citations, or traffic increases?<span class="faq-icon" aria-hidden="true"></span></summary>
             <p>No. Large language model outputs and search engine features are probabilistic and change frequently by prompt, location, and time. This audit verifies observable technical readiness signals and recommends practical fixes — never guaranteed rankings, citations, or revenue.</p>
           </details>
-          <details class="faq-item">
-            <summary>What data do you access during the free audit?</summary>
+          <details class="faq">
+            <summary>What data do you access during the free audit?<span class="faq-icon" aria-hidden="true"></span></summary>
             <p>Public web pages only (homepage HTML, <code>robots.txt</code>, <code>llms.txt</code>, and public JSON-LD). We never ask for logins, passwords, or confidential files, and we never bypass paywalls, CAPTCHAs, or WAF/anti-bot controls. Heavy client-side SPAs may require a manually exported public HTML snapshot.</p>
           </details>
-          <details class="faq-item">
-            <summary>Is the $199 Founding Pilot charged when I express interest?</summary>
+          <details class="faq">
+            <summary>Is the $199 Founding Pilot charged when I express interest?<span class="faq-icon" aria-hidden="true"></span></summary>
             <p>No. Today is strictly <strong>$0</strong>. A Non-Binding Letter of Intent simply confirms conditional interest if and when our formal business setup, Terms of Service, Privacy Notice, and Refund Policy are completed and reviewed.</p>
           </details>
-          <details class="faq-item">
-            <summary>How will my optional email address be used?</summary>
-            <p>Collection will use unchecked-by-default opt-in consent solely for delivering your requested audit or scheduling an optional 15-minute research call. Data will not be sold or added to spam blasts, and deletion can be requested anytime at any time by emailing orbiqcompany@gmail.com.</p>
+          <details class="faq">
+            <summary>How will my optional email address be used?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Collection will use unchecked-by-default opt-in consent solely for delivering your requested audit or scheduling an optional 15-minute research call. Data will not be sold or added to spam blasts, and deletion can be requested at any time by emailing orbiqcompany@gmail.com.</p>
           </details>
-          <details class="faq-item">
-            <summary>Who is this NOT a fit for?</summary>
+          <details class="faq">
+            <summary>Who is this NOT a fit for?<span class="faq-icon" aria-hidden="true"></span></summary>
             <p>Teams looking for guaranteed instant rankings, regulated medical/legal/financial claims, or fully automated publishing without human review and approval.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section id="request" class="band">
-      <div class="container">
-        <div class="request-card">
-          <h2>Request Your Free 1-Page Technical GEO Audit</h2>
-          <p class="req-lead">
-            No OS mail app required. Fill in your public URL below to open a pre-filled message in <strong>Gmail Web</strong>, copy the full request with one click, or launch your default mail app.
-          </p>
-
+    <!-- Request -->
+    <section id="request" class="band request on-ink">
+      <div class="container request-grid">
+        <div class="request-intro reveal">
+          <div class="kicker">Request</div>
+          <h2>Get your free <span class="serif">1-page</span> audit.</h2>
+          <p class="lead">No OS mail app required. Fill in your public URL to open a pre-filled message in <strong>Gmail Web</strong>, copy the full request with one click, or launch your default mail app.</p>
+          <ol class="req-steps">
+            <li><b>1</b><span><strong>Add your public URL</strong>Homepage or product page — nothing private.</span></li>
+            <li><b>2</b><span><strong>Confirm the privacy note</strong>One required checkbox; the waitlist is optional.</span></li>
+            <li><b>3</b><span><strong>Send from your own inbox</strong>Gmail Web, copy &amp; paste, or your mail app.</span></li>
+          </ol>
           <div class="email-bar">
-            <span>Direct email: <code>orbiqcompany@gmail.com</code></span>
-            <button type="button" class="btn-secondary" id="copy-email-btn" style="padding:7px 12px;font-size:0.84rem;">Copy email address</button>
+            <div><small>Direct email</small><span class="addr">orbiqcompany@gmail.com</span></div>
+            <button type="button" class="btn btn-ghost-ink btn-sm" id="copy-email-btn">Copy email address</button>
           </div>
+        </div>
 
-          <div class="mode-row" role="group" aria-label="Request type">
+        <div class="form-card reveal d1">
+          <div class="seg" role="group" aria-label="Request type">
             <button type="button" class="mode-btn active" id="mode-audit" data-mode="audit" aria-pressed="true">
-              Free 1-Page Technical GEO Audit ($0)
+              <strong>Free 1-Page Technical GEO Audit</strong><span>$0</span>
             </button>
             <button type="button" class="mode-btn" id="mode-pilot" data-mode="pilot" aria-pressed="false">
-              Founding Pilot Non-Binding Interest ($0 today, est. $199 post-launch)
+              <strong>Founding Pilot Non-Binding Interest</strong><span>$0 today, est. $199 post-launch</span>
             </button>
           </div>
 
           <div class="req-grid">
             <div class="field">
-              <label for="req-url">Public Website URL</label>
-              <input id="req-url" type="url" placeholder="https://yourcompany.com" autocomplete="url">
-              <div class="field-help">Public URLs only — never submit logins, passwords, or private files.</div>
+              <label for="req-url">Public website URL</label>
+              <input id="req-url" type="url" placeholder="https://yourcompany.com" autocomplete="url" inputmode="url">
+              <div class="field-help">Public URLs only — never logins, passwords, or private files.</div>
             </div>
             <div class="field">
-              <label for="req-name">Your Name / Role (optional)</label>
-              <input id="req-name" type="text" placeholder="e.g., Alex, Head of Growth">
+              <label for="req-name">Your name / role <em>(optional)</em></label>
+              <input id="req-name" type="text" placeholder="e.g., Alex, Head of Growth" autocomplete="name">
               <div class="field-help">Used only to address your 1-page brief.</div>
             </div>
           </div>
 
           <div class="field">
-            <label for="req-note">Note or AI search goal (optional)</label>
+            <label for="req-note">Note or AI search goal <em>(optional)</em></label>
             <textarea id="req-note" rows="2" placeholder="e.g., Checking AI crawler access for our docs and pricing pages"></textarea>
           </div>
 
           <div class="consent-box" id="consent-box">
             <label class="consent-item">
               <input type="checkbox" id="consent-required">
-              <span><strong>(Required)</strong> I confirm I am at least 18 years old, have read the Privacy Notice below, will submit public URLs only (no confidential docs/passwords/PII), and consent to up-to-90-day retention for delivering this request.</span>
+              <span><strong>(Required)</strong> I confirm I am at least 18 years old, have read the privacy note below, will submit public URLs only (no confidential docs/passwords/PII), and consent to up-to-90-day retention for delivering this request.</span>
             </label>
             <label class="consent-item">
               <input type="checkbox" id="consent-waitlist">
@@ -968,12 +923,18 @@
             </label>
           </div>
 
-          <pre class="req-preview" id="req-preview" aria-label="Generated email preview"></pre>
+          <details class="preview-wrap">
+            <summary>Preview the message</summary>
+            <pre class="req-preview" id="req-preview" aria-label="Generated email preview"></pre>
+          </details>
 
           <div class="action-row">
-            <a class="btn-primary" id="btn-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orbiqcompany%40gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
-            <button type="button" class="btn-secondary" id="btn-copy-full">Copy Full Request (Email + Body)</button>
-            <a class="btn-secondary" id="btn-mailto" href="mailto:orbiqcompany@gmail.com">Open Default Mail App</a>
+            <a class="btn btn-primary" id="btn-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orbiqcompany%40gmail.com" target="_blank" rel="noopener noreferrer">
+              Open in Gmail Web
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn-ghost" id="btn-copy-full">Copy full request</button>
+            <a class="btn btn-ghost" id="btn-mailto" href="mailto:orbiqcompany@gmail.com">Default mail app</a>
           </div>
           <div class="status-msg" id="copy-status" role="status" aria-live="polite"></div>
         </div>
@@ -982,38 +943,41 @@
   </main>
 
   <footer>
-    <div class="container footer-grid">
-      <div class="footer-meta">
-        <span><strong>Orbiq Company</strong> (early-stage pre-incorporation initiative)</span>
-        <span>·</span>
-        <span>Privacy: we only use the email and public URL you send to deliver the audit; we do not sell or share them; request deletion any time.</span>
-        <span>·</span>
-        <span><a href="mailto:orbiqcompany@gmail.com">orbiqcompany@gmail.com</a><button type="button" class="btn-copy-inline" id="footer-copy-email">Copy</button></span>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#16243f"/>
+              <ellipse cx="16" cy="16" rx="11" ry="5" fill="none" stroke="#ff6a3d" stroke-width="2" transform="rotate(-28 16 16)"/>
+              <circle cx="16" cy="16" r="4.5" fill="#f7f6f2"/>
+            </svg>
+            <span>Orbiq Company</span>
+          </a>
+          <p class="footer-tag">Early-stage pre-incorporation initiative · Technical GEO audits for B2B SaaS.</p>
+        </div>
+        <div class="footer-contact">
+          <a href="mailto:orbiqcompany@gmail.com">orbiqcompany@gmail.com</a>
+          <button type="button" class="btn-copy-inline" id="footer-copy-email">Copy</button>
+        </div>
       </div>
-      <p style="margin:0;">
+      <p class="footer-privacy"><strong>Privacy:</strong> we only use the email and public URL you send to deliver the audit; we do not sell or share them; request deletion any time.</p>
+      <p class="footer-disclaimer">
         <strong>Disclaimer:</strong> Early validation offer — not a binding commercial offer, legal advice, or ranking guarantee. AI crawler checks and audit scores reflect publicly accessible technical signals at inspection time only. Third-party names mentioned (ChatGPT, Perplexity, Google AI Overviews, Ahrefs, First Page Sage) belong to their respective owners; no affiliation, sponsorship, or endorsement is implied. Orbiq Company is an independent pre-incorporation technical GEO audit initiative (trademark clearance pending prior to formal commercialization) and is not affiliated with any third-party entities using similar names.
       </p>
     </div>
   </footer>
+
   <script>
     (function () {
       var TO_EMAIL = "orbiqcompany@gmail.com";
       var mode = "audit";
-      var elUrl = document.getElementById("req-url");
-      var elName = document.getElementById("req-name");
-      var elNote = document.getElementById("req-note");
-      var elReq = document.getElementById("consent-required");
-      var elWait = document.getElementById("consent-waitlist");
-      var elConsentBox = document.getElementById("consent-box");
-      var elPreview = document.getElementById("req-preview");
-      var elGmail = document.getElementById("btn-gmail");
-      var elMailto = document.getElementById("btn-mailto");
-      var elCopyFull = document.getElementById("btn-copy-full");
-      var elCopyEmail = document.getElementById("copy-email-btn");
-      var elFooterCopy = document.getElementById("footer-copy-email");
-      var elStatus = document.getElementById("copy-status");
-      var btnAudit = document.getElementById("mode-audit");
-      var btnPilot = document.getElementById("mode-pilot");
+      var $ = function (id) { return document.getElementById(id); };
+      var elUrl = $("req-url"), elName = $("req-name"), elNote = $("req-note");
+      var elReq = $("consent-required"), elWait = $("consent-waitlist"), elConsentBox = $("consent-box");
+      var elPreview = $("req-preview"), elGmail = $("btn-gmail"), elMailto = $("btn-mailto");
+      var elCopyFull = $("btn-copy-full"), elCopyEmail = $("copy-email-btn"), elFooterCopy = $("footer-copy-email");
+      var elStatus = $("copy-status"), btnAudit = $("mode-audit"), btnPilot = $("mode-pilot");
 
       function buildMessage() {
         var url = (elUrl.value || "").trim() || "[enter your public URL]";
@@ -1035,15 +999,13 @@
           "",
           "Confirmation: Public URL only, no passwords or confidential data shared. No ranking guarantees expected."
         ];
-        var body = lines.join("\n");
-        return { subject: subject, body: body };
+        return { subject: subject, body: lines.join("\n") };
       }
 
       function updateLinks() {
         var msg = buildMessage();
         elPreview.textContent = "To: " + TO_EMAIL + "\nSubject: " + msg.subject + "\n\n" + msg.body;
-        var su = encodeURIComponent(msg.subject);
-        var bd = encodeURIComponent(msg.body);
+        var su = encodeURIComponent(msg.subject), bd = encodeURIComponent(msg.body);
         elGmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO_EMAIL) + "&su=" + su + "&body=" + bd;
         elMailto.href = "mailto:" + TO_EMAIL + "?subject=" + su + "&body=" + bd;
       }
@@ -1062,18 +1024,6 @@
         elStatus.className = "status-msg" + (cls ? " " + cls : "");
       }
 
-      function copyText(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            setStatus(successMsg, "ok");
-          }).catch(function () {
-            fallbackCopy(text, successMsg);
-          });
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      }
-
       function fallbackCopy(text, successMsg) {
         var ta = document.createElement("textarea");
         ta.value = text;
@@ -1081,16 +1031,27 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand("copy");
-          setStatus(successMsg, "ok");
-        } catch (e) {
-          setStatus("Copy failed — please select and copy from the box above or email " + TO_EMAIL + ".", "err");
-        }
+        try { document.execCommand("copy"); setStatus(successMsg, "ok"); }
+        catch (e) { setStatus("Copy failed — please select and copy from the preview or email " + TO_EMAIL + ".", "err"); }
         document.body.removeChild(ta);
       }
 
-      function requireConsent(e) {
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { setStatus(successMsg, "ok"); })
+            .catch(function () { fallbackCopy(text, successMsg); });
+        } else { fallbackCopy(text, successMsg); }
+      }
+
+      function validate(e) {
+        if (!(elUrl.value || "").trim()) {
+          if (e) e.preventDefault();
+          elUrl.classList.add("invalid");
+          setStatus("Please add your public website URL first.", "err");
+          elUrl.focus();
+          return false;
+        }
+        elUrl.classList.remove("invalid");
         if (!elReq.checked) {
           if (e) e.preventDefault();
           elConsentBox.classList.add("error");
@@ -1104,49 +1065,96 @@
 
       btnAudit.addEventListener("click", function () { setMode("audit"); });
       btnPilot.addEventListener("click", function () { setMode("pilot"); });
-      [elUrl, elName, elNote].forEach(function (el) { el.addEventListener("input", updateLinks); });
+      [elUrl, elName, elNote].forEach(function (el) {
+        el.addEventListener("input", function () {
+          if (el === elUrl && elUrl.value.trim()) elUrl.classList.remove("invalid");
+          updateLinks();
+        });
+      });
       [elReq, elWait].forEach(function (el) {
         el.addEventListener("change", function () {
           if (elReq.checked) { elConsentBox.classList.remove("error"); setStatus("", ""); }
           updateLinks();
         });
       });
-
       document.querySelectorAll("[data-request-mode]").forEach(function (a) {
-        a.addEventListener("click", function () { setMode(a.getAttribute("data-request-mode")); });
+        a.addEventListener("click", function () { setMode(a.getAttribute("data-request-mode")); closeMenu(); });
       });
 
       elGmail.addEventListener("click", function (e) {
-        if (!requireConsent(e)) return;
+        if (!validate(e)) return;
         updateLinks();
         setStatus("Opening Gmail Web compose addressed to " + TO_EMAIL + "…", "ok");
       });
-
       elMailto.addEventListener("click", function (e) {
-        if (!requireConsent(e)) return;
+        if (!validate(e)) return;
         updateLinks();
-        setStatus("Launching default mail app. If nothing opens, click 'Open in Gmail Web' or 'Copy Full Request'.", "");
+        setStatus("Launching default mail app. If nothing opens, use 'Open in Gmail Web' or 'Copy full request'.", "");
       });
-
       elCopyFull.addEventListener("click", function () {
-        if (!requireConsent(null)) return;
+        if (!validate(null)) return;
         var msg = buildMessage();
-        copyText(
-          "To: " + TO_EMAIL + "\nSubject: " + msg.subject + "\n\n" + msg.body,
-          "✓ Copied! Paste into any email app and send to orbiqcompany@gmail.com."
-        );
+        copyText("To: " + TO_EMAIL + "\nSubject: " + msg.subject + "\n\n" + msg.body,
+          "✓ Copied! Paste into any email app and send to " + TO_EMAIL + ".");
       });
-
       elCopyEmail.addEventListener("click", function () {
         copyText(TO_EMAIL, "✓ Copied email: " + TO_EMAIL);
+        var t = elCopyEmail.textContent; elCopyEmail.textContent = "Copied ✓";
+        setTimeout(function () { elCopyEmail.textContent = t; }, 1800);
       });
-
       if (elFooterCopy) {
         elFooterCopy.addEventListener("click", function () {
           copyText(TO_EMAIL, "✓ Copied email: " + TO_EMAIL);
           elFooterCopy.textContent = "Copied";
           setTimeout(function () { elFooterCopy.textContent = "Copy"; }, 1800);
         });
+      }
+
+      /* Nav: scroll state + mobile menu */
+      var nav = $("nav"), menuBtn = $("menu-btn"), menu = $("mobile-menu");
+      function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      function closeMenu() { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+      menuBtn.addEventListener("click", function () {
+        var open = menu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+
+      /* Reveal on scroll */
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reveals = document.querySelectorAll(".reveal");
+      if (!reduce && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      /* Illustrative checklist scan animation (no real scores shown) */
+      var items = document.querySelectorAll("#check-list .check-item");
+      var ring = $("ring");
+      if (!reduce) {
+        items.forEach(function (li) {
+          var pill = li.querySelector(".pill");
+          li.classList.add("pending");
+          pill.className = "pill pill-scan";
+          pill.textContent = "SCANNING";
+        });
+        items.forEach(function (li, i) {
+          setTimeout(function () {
+            var pill = li.querySelector(".pill");
+            li.classList.remove("pending");
+            pill.className = "pill " + li.getAttribute("data-cls");
+            pill.textContent = li.getAttribute("data-final");
+            if (i === items.length - 1) ring.classList.add("done");
+          }, 900 + i * 520);
+        });
+      } else {
+        ring.classList.add("done");
       }
 
       updateLinks();
